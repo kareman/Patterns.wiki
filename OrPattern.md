@@ -9,7 +9,7 @@ public struct OrPattern<First: Pattern, Second: Pattern>: Pattern
 
 ## Inheritance
 
-[`Pattern`](/Pattern), [`RegexConvertible`](/RegexConvertible)
+[`Pattern`](./Pattern), [`RegexConvertible`](./RegexConvertible)
 
 ## Initializers
 

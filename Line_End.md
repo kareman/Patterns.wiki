@@ -8,7 +8,7 @@ public struct End: Pattern
 
 ## Inheritance
 
-[`Pattern`](/Pattern), [`RegexConvertible`](/RegexConvertible)
+[`Pattern`](./Pattern), [`RegexConvertible`](./RegexConvertible)
 
 ## Initializers
 

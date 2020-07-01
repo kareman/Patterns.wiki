@@ -10,7 +10,7 @@ If empty, it will always succeed without consuming any input.
 
 ## Inheritance
 
-`ExpressibleByStringLiteral`, [`Pattern`](/Pattern), [`RegexConvertible`](/RegexConvertible)
+`ExpressibleByStringLiteral`, [`Pattern`](./Pattern), [`RegexConvertible`](./RegexConvertible)
 
 ## Initializers
 

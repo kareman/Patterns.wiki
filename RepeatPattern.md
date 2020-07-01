@@ -11,7 +11,7 @@ Used by operators `*+¿`.
 
 ## Inheritance
 
-[`Pattern`](/Pattern), [`RegexConvertible`](/RegexConvertible)
+[`Pattern`](./Pattern), [`RegexConvertible`](./RegexConvertible)
 
 ## Initializers
 

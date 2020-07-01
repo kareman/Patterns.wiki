@@ -9,7 +9,7 @@ public struct AnyPattern: Pattern
 
 ## Inheritance
 
-`ExpressibleByStringInterpolation`, [`Pattern`](/Pattern)
+`ExpressibleByStringInterpolation`, [`Pattern`](./Pattern)
 
 ## Initializers
 

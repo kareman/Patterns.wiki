@@ -10,7 +10,7 @@ Uses rules from https://www.unicode.org/reports/tr29/\#Word\_Boundary\_Rules .
 
 ## Inheritance
 
-[`Pattern`](/Pattern), [`RegexConvertible`](/RegexConvertible)
+[`Pattern`](./Pattern), [`RegexConvertible`](./RegexConvertible)
 
 ## Properties
 

@@ -8,7 +8,7 @@ public protocol RegexConvertible: Pattern
 
 ## Inheritance
 
-[`Pattern`](/Pattern)
+[`Pattern`](./Pattern)
 
 ## Requirements
 

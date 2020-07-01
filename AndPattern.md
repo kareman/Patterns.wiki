@@ -8,7 +8,7 @@ public struct AndPattern<Wrapped: Pattern>: Pattern
 
 ## Inheritance
 
-[`Pattern`](/Pattern)
+[`Pattern`](./Pattern)
 
 ## Initializers
 

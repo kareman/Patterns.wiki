@@ -1,133 +1,133 @@
 # Types
 
-  - [[Line]]:
+  - [Line](./Line):
     Matches one line, not including newline characters.
   - [Line.Start](./Line_Start):
     Matches the start of a line, including the start of input.
-  - [Line.End](/Line_End):
+  - [Line.End](./Line_End):
     Matches the end of a line, including the end of input.
-  - [Literal](Literal):
+  - [Literal](./Literal):
     Matches a sequence of elements.
-  - [OneOf](/OneOf):
+  - [OneOf](./OneOf):
     Matches and consumes a single element.
-  - [Word](/Word)
-  - [Word.Boundary](/Word_Boundary):
+  - [Word](./Word)
+  - [Word.Boundary](./Word_Boundary):
     Detects boundaries between words.
-  - [Parser.Match.MatchDecoder](/Parser_Match_MatchDecoder)
-  - [Grammar](/Grammar):
+  - [Parser.Match.MatchDecoder](./Parser_Match_MatchDecoder)
+  - [Grammar](./Grammar):
     Allows for recursive patterns, also indirectly.
-  - [Grammar.CallPattern](/Grammar_CallPattern):
+  - [Grammar.CallPattern](./Grammar_CallPattern):
     Calls another subpattern in a grammar.
-  - [AndPattern](/AndPattern):
+  - [AndPattern](./AndPattern):
     A pattern which matches the `wrapped` pattern, without consuming any input.
-  - [AnyPattern](/AnyPattern):
+  - [AnyPattern](./AnyPattern):
     A type erased wrapper around a pattern.
     Can be used to store patterns in arrays and non-generic variables.
-  - [AnyPattern.StringInterpolation](/AnyPattern_StringInterpolation)
-  - [Capture](/Capture):
+  - [AnyPattern.StringInterpolation](./AnyPattern_StringInterpolation)
+  - [Capture](./Capture):
     Captures the current position as a range.
-  - [NoPattern](/NoPattern):
+  - [NoPattern](./NoPattern):
     A pattern that does absolutely nothing.
-  - [OrPattern](/OrPattern):
+  - [OrPattern](./OrPattern):
     A pattern which first tries the `first` pattern,
     if that fails it tries the `second` pattern from the same position.
-  - [Concat](/Concat):
+  - [Concat](./Concat):
     A pattern which first tries the `first` pattern,
     if that succeeds it continues with the `second` pattern.
-  - [NotPattern](/NotPattern):
+  - [NotPattern](./NotPattern):
     A pattern which only succeeds if the `wrapped` pattern fails.
     The next pattern will continue from where `wrapped` started.
-  - [RepeatPattern](/RepeatPattern):
+  - [RepeatPattern](./RepeatPattern):
     Repeats the `wrapped` pattern `min` times, then repeats it optionally `max-min` times.
     Or an unlimited number of times if max is nil.
-  - [Skip](/Skip):
+  - [Skip](./Skip):
     Skips 0 or more elements until a match for the next patterns are found.
-  - [Parser](/Parser):
+  - [Parser](./Parser):
     Takes a pattern, optimises it and tries to match it over an input.
-  - [Parser.PatternError](/Parser_PatternError):
+  - [Parser.PatternError](./Parser_PatternError):
     Indicates a problem with a malformed pattern.
-  - [Parser.Match](/Parser_Match):
+  - [Parser.Match](./Parser_Match):
     Contains information about a patterns successfully completed match.
-  - [Instruction](/Instruction):
+  - [Instruction](./Instruction):
     The instructions used by patterns in `createInstructions`.
 
 # Protocols
 
-  - [OneOfConvertible](/OneOfConvertible):
+  - [OneOfConvertible](./OneOfConvertible):
     A type that `OneOf` can use.
-  - [Pattern](/Pattern):
+  - [Pattern](./Pattern):
     Something that can create Instructions for the Parser.
-  - [RegexConvertible](/RegexConvertible):
+  - [RegexConvertible](./RegexConvertible):
     A pattern that can be converted to regex.
 
 # Operators
 
-  - [•(lhs:rhs:)](/•\(lhs:rhs:\))
-  - [•(lhs:rhs:)](/•\(lhs:rhs:\))
-  - [•(lhs:rhs:)](/•\(lhs:rhs:\))
-  - [•(lhs:rhs:)](/•\(lhs:rhs:\))
-  - [/(lhs:rhs:)]()
-  - [/(lhs:rhs:)]()
-  - [\<-(call:pattern:)](/\<-\(call:pattern:\)):
+  - [•(lhs:rhs:)](./•\(lhs:rhs:\))
+  - [•(lhs:rhs:)](./•\(lhs:rhs:\))
+  - [•(lhs:rhs:)](./•\(lhs:rhs:\))
+  - [•(lhs:rhs:)](./•\(lhs:rhs:\))
+  - [/(lhs:rhs:)](.//\(lhs:rhs:\))
+  - [/(lhs:rhs:)](.//\(lhs:rhs:\))
+  - [\<-(call:pattern:)](./\<-\(call:pattern:\)):
     Used by grammars to define subpatterns with `g.a <- ...`.
-  - [\<-(call:capture:)](/\<-\(call:capture:\)):
+  - [\<-(call:capture:)](./\<-\(call:capture:\)):
     In case of `g.name <- Capture(...)`, names the nameless Capture "name".
-  - [/(p1:p2:)]():
+  - [/(p1:p2:)](.//\(p1:p2:\)):
     First tries the pattern to the left,
     if that fails it tries the pattern to the right from the same position.
-  - [/(p1:p2:)]():
+  - [/(p1:p2:)](.//\(p1:p2:\)):
     First tries the pattern to the left,
     if that fails it tries the pattern to the right from the same position.
-  - [/(p1:p2:)]():
+  - [/(p1:p2:)](.//\(p1:p2:\)):
     First tries the pattern to the left,
     if that fails it tries the pattern to the right from the same position.
-  - [/(p1:p2:)]():
+  - [/(p1:p2:)](.//\(p1:p2:\)):
     First tries the pattern to the left,
     if that fails it tries the pattern to the right from the same position.
-  - [•(lhs:rhs:)](/•\(lhs:rhs:\)):
+  - [•(lhs:rhs:)](./•\(lhs:rhs:\)):
     First tries the pattern to the left, if that succeeds it tries the pattern to the right.
-  - [•(lhs:rhs:)](/•\(lhs:rhs:\)):
+  - [•(lhs:rhs:)](./•\(lhs:rhs:\)):
     First tries the pattern to the left, if that succeeds it tries the pattern to the right.
-  - [•(lhs:rhs:)](/•\(lhs:rhs:\)):
+  - [•(lhs:rhs:)](./•\(lhs:rhs:\)):
     First tries the pattern to the left, if that succeeds it tries the pattern to the right.
-  - [•(lhs:rhs:)](/•\(lhs:rhs:\)):
+  - [•(lhs:rhs:)](./•\(lhs:rhs:\)):
     First tries the pattern to the left, if that succeeds it tries the pattern to the right.
-  - [\!(pattern:)](/!\(pattern:\)):
+  - [\!(pattern:)](./!\(pattern:\)):
     Will only succeed if the following pattern fails. Does not consume any input.
-  - [\!(pattern:)](/!\(pattern:\)):
+  - [\!(pattern:)](./!\(pattern:\)):
     Will only succeed if the following pattern fails. Does not consume any input.
-  - [\*(me:)](/*\(me:\)):
+  - [\*(me:)](./*\(me:\)):
     Repeats the preceding pattern 0 or more times.
-  - [\*(me:)](/*\(me:\)):
+  - [\*(me:)](./*\(me:\)):
     Repeats the preceding pattern 0 or more times.
-  - [+(me:)](/+\(me:\)):
+  - [+(me:)](./+\(me:\)):
     Repeats the preceding pattern 1 or more times.
-  - [+(me:)](/+\(me:\)):
+  - [+(me:)](./+\(me:\)):
     Repeats the preceding pattern 1 or more times.
-  - [¿(me:)](/¿\(me:\)):
+  - [¿(me:)](./¿\(me:\)):
     Tries the preceding pattern, and continues even if it fails.
-  - [¿(me:)](/¿\(me:\)):
+  - [¿(me:)](./¿\(me:\)):
     Tries the preceding pattern, and continues even if it fails.
 
 # Global Functions
 
-  - [...(lhs:rhs:)](/___\(lhs:rhs:\))
-  - [..\<(lhs:rhs:)](/__\<\(lhs:rhs:\))
+  - [...(lhs:rhs:)](./___\(lhs:rhs:\))
+  - [..\<(lhs:rhs:)](./__\<\(lhs:rhs:\))
 
 # Global Variables
 
-  - [any](/any):
+  - [any](./any):
     Succeeds anywhere except for the end of input, and consumes 1 element.
-  - [alphanumeric](/alphanumeric)
-  - [digit](/digit)
-  - [letter](/letter)
-  - [lowercase](/lowercase)
-  - [newline](/newline)
-  - [punctuation](/punctuation)
-  - [symbol](/symbol)
-  - [uppercase](/uppercase)
-  - [whitespace](/whitespace)
-  - [hexDigit](/hexDigit)
-  - [ascii](/ascii)
-  - [mathSymbol](/mathSymbol)
-  - [currencySymbol](/currencySymbol)
+  - [alphanumeric](./alphanumeric)
+  - [digit](./digit)
+  - [letter](./letter)
+  - [lowercase](./lowercase)
+  - [newline](./newline)
+  - [punctuation](./punctuation)
+  - [symbol](./symbol)
+  - [uppercase](./uppercase)
+  - [whitespace](./whitespace)
+  - [hexDigit](./hexDigit)
+  - [ascii](./ascii)
+  - [mathSymbol](./mathSymbol)
+  - [currencySymbol](./currencySymbol)

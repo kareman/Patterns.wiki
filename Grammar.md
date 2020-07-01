@@ -30,7 +30,7 @@ This recognises e.g. "1+2-3\*(4+3)"
 
 ## Inheritance
 
-[`Pattern`](/Pattern)
+[`Pattern`](./Pattern)
 
 ## Initializers
 

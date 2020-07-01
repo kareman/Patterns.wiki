@@ -8,7 +8,7 @@ public struct OneOf: Pattern, RegexConvertible
 
 ## Inheritance
 
-[`OneOfConvertible`](/OneOfConvertible), [`Pattern`](/Pattern), [`RegexConvertible`](/RegexConvertible)
+[`OneOfConvertible`](./OneOfConvertible), [`Pattern`](./Pattern), [`RegexConvertible`](./RegexConvertible)
 
 ## Initializers
 

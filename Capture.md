@@ -10,7 +10,7 @@ It can be retrieved in `Parser.Match.captures` or used for decoding into Decodab
 
 ## Inheritance
 
-[`Pattern`](/Pattern), [`RegexConvertible`](/RegexConvertible)
+[`Pattern`](./Pattern), [`RegexConvertible`](./RegexConvertible)
 
 ## Initializers
 

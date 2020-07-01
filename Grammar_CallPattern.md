@@ -8,7 +8,7 @@ public struct CallPattern: Pattern
 
 ## Inheritance
 
-[`Pattern`](/Pattern)
+[`Pattern`](./Pattern)
 
 ## Initializers
 

@@ -9,7 +9,7 @@ public struct NotPattern<Wrapped: Pattern>: Pattern
 
 ## Inheritance
 
-[`Pattern`](/Pattern)
+[`Pattern`](./Pattern)
 
 ## Initializers
 
