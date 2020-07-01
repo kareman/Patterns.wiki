@@ -1,0 +1,5 @@
+# hexDigit
+
+``` swift
+let hexDigit
+```

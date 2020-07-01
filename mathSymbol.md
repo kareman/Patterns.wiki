@@ -1,0 +1,5 @@
+# mathSymbol
+
+``` swift
+let mathSymbol
+```

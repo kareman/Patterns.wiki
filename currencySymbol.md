@@ -1,0 +1,5 @@
+# currencySymbol
+
+``` swift
+let currencySymbol
+```
