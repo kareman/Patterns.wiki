@@ -1,12 +1,12 @@
 # Types
 
-  - [[Link]]:
+  - [[Line]]:
     Matches one line, not including newline characters.
-  - [Line.Start](/Line_Start):
+  - [Line.Start](./Line_Start):
     Matches the start of a line, including the start of input.
   - [Line.End](/Line_End):
     Matches the end of a line, including the end of input.
-  - [Literal](/Literal):
+  - [Literal](Literal):
     Matches a sequence of elements.
   - [OneOf](/OneOf):
     Matches and consumes a single element.
