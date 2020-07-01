@@ -1,6 +1,6 @@
 # Types
 
-  - [Line](/Line):
+  - [[Link]]:
     Matches one line, not including newline characters.
   - [Line.Start](/Line_Start):
     Matches the start of a line, including the start of input.
