@@ -117,17 +117,30 @@
 # Global Variables
 
   - [any](./any):
-    Succeeds anywhere except for the end of input, and consumes 1 element.
-  - [alphanumeric](./alphanumeric)
-  - [digit](./digit)
-  - [letter](./letter)
-  - [lowercase](./lowercase)
-  - [newline](./newline)
-  - [punctuation](./punctuation)
-  - [symbol](./symbol)
-  - [uppercase](./uppercase)
-  - [whitespace](./whitespace)
-  - [hexDigit](./hexDigit)
-  - [ascii](./ascii)
-  - [mathSymbol](./mathSymbol)
-  - [currencySymbol](./currencySymbol)
+    Succeeds anywhere except for at the end of input, and consumes 1 element.
+  - [letter](./letter):
+    Matches one character representing a letter, i.e. where `Character.isLetter` is `true`.
+  - [lowercase](./lowercase):
+    Matches one character representing a lowercase character, i.e. where `Character.isLowercase` is `true`.
+  - [uppercase](./uppercase):
+    Matches one character representing an uppercase character, i.e. where `Character.isUppercase` is `true`.
+  - [digit](./digit):
+    Matches one character representing a whole number, i.e. where `Character.isWholeNumber` is `true`.
+  - [alphanumeric](./alphanumeric):
+    Matches one letter or one digit.
+  - [newline](./newline):
+    Matches one character representing a newline, i.e. where `Character.isNewline` is `true`.
+  - [whitespace](./whitespace):
+    Matches one character representing whitespace (including newlines), i.e. where `Character.isWhitespace` is `true`.
+  - [punctuation](./punctuation):
+    Matches one character representing punctuation, i.e. where `Character.isPunctuation` is `true`.
+  - [symbol](./symbol):
+    Matches one character representing a symbol, i.e. where `Character.isSymbol` is `true`.
+  - [hexDigit](./hexDigit):
+    Matches one character representing a hexadecimal digit, i.e. where `Character.isHexDigit` is `true`.
+  - [ascii](./ascii):
+    Matches one ASCII character, i.e. where `Character.isASCII` is `true`.
+  - [mathSymbol](./mathSymbol):
+    Matches one character representing a mathematical symbol, i.e. where `Character.isMathSymbol` is `true`.
+  - [currencySymbol](./currencySymbol):
+    Matches one character representing a currency symbol, i.e. where `Character.isCurrencySymbol` is `true`.
