@@ -1,15 +1,15 @@
-# \*(me:)
+# \*(me:​)
 
 Repeats the preceding pattern 0 or more times.
 
 ``` swift
-@inlinable public postfix func *<P: Pattern>(me: P) -> RepeatPattern<P>
+@inlinable public postfix func *<P:​ Pattern>(me:​ P) -> RepeatPattern<P>
 ```
 
-# \*(me:)
+# \*(me:​)
 
 Repeats the preceding pattern 0 or more times.
 
 ``` swift
-@inlinable public postfix func *(me: Literal) -> RepeatPattern<Literal>
+@inlinable public postfix func *<Input>(me:​ Literal<Input>) -> RepeatPattern<Literal<Input>>
 ```

@@ -1,15 +1,15 @@
-# \!(pattern:)
+# \!(pattern:​)
 
 Will only succeed if the following pattern fails. Does not consume any input.
 
 ``` swift
-@inlinable public prefix func !<P: Pattern>(pattern: P) -> NotPattern<P>
+@inlinable public prefix func !<P:​ Pattern>(pattern:​ P) -> NotPattern<P>
 ```
 
-# \!(pattern:)
+# \!(pattern:​)
 
 Will only succeed if the following pattern fails. Does not consume any input.
 
 ``` swift
-@inlinable public prefix func !(pattern: Literal) -> NotPattern<Literal>
+@inlinable public prefix func !<Input>(pattern:​ Literal<Input>) -> NotPattern<Literal<Input>>
 ```
