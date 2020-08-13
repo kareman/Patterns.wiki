@@ -3,19 +3,19 @@
 A pattern which matches the `wrapped` pattern, without consuming any input.
 
 ``` swift
-public struct AndPattern<Wrapped: Pattern>: Pattern
+public struct AndPattern<Wrapped:​ Pattern>:​ Pattern
 ```
 
 ## Inheritance
 
 [`Pattern`](./Pattern)
 
-## Initializers
+## Nested Type Aliases
 
-### `init(_:)`
+### `Input`
 
 ``` swift
-@usableFromInline init(_ wrapped: Wrapped)
+public typealias Input = Wrapped.Input
 ```
 
 ## Properties
@@ -23,19 +23,19 @@ public struct AndPattern<Wrapped: Pattern>: Pattern
 ### `wrapped`
 
 ``` swift
-let wrapped: Wrapped
+let wrapped:​ Wrapped
 ```
 
 ### `description`
 
 ``` swift
-var description: String
+var description:​ String
 ```
 
 ## Methods
 
-### `createInstructions(_:)`
+### `createInstructions(_:​)`
 
 ``` swift
-@inlinable public func createInstructions(_ instructions: inout Instructions) throws
+@inlinable public func createInstructions(_ instructions:​ inout ContiguousArray<Instruction<Input>>) throws
 ```

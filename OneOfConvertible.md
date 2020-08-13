@@ -8,8 +8,8 @@ public protocol OneOfConvertible
 
 ## Requirements
 
-## contains(\_:)
+## contains(\_:​)
 
 ``` swift
-@inlinable func contains(_: Pattern.Input.Element) -> Bool
+@inlinable func contains(_:​ Element) -> Bool
 ```

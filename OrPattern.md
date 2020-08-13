@@ -4,19 +4,19 @@ A pattern which first tries the `first` pattern,
 if that fails it tries the `second` pattern from the same position.
 
 ``` swift
-public struct OrPattern<First: Pattern, Second: Pattern>: Pattern
+public struct OrPattern<First:​ Pattern, Second:​ Pattern>:​ Pattern where First.Input == Second.Input
 ```
 
 ## Inheritance
 
 [`Pattern`](./Pattern), [`RegexConvertible`](./RegexConvertible)
 
-## Initializers
+## Nested Type Aliases
 
-### `init(_:or:)`
+### `Input`
 
 ``` swift
-@inlinable init(_ first: First, or second: Second)
+public typealias Input = First.Input
 ```
 
 ## Properties
@@ -24,25 +24,25 @@ public struct OrPattern<First: Pattern, Second: Pattern>: Pattern
 ### `first`
 
 ``` swift
-let first: First
+let first:​ First
 ```
 
 ### `second`
 
 ``` swift
-let second: Second
+let second:​ Second
 ```
 
 ### `description`
 
 ``` swift
-var description: String
+var description:​ String
 ```
 
 ## Methods
 
-### `createInstructions(_:)`
+### `createInstructions(_:​)`
 
 ``` swift
-@inlinable public func createInstructions(_ instructions: inout Instructions) throws
+@inlinable public func createInstructions(_ instructions:​ inout ContiguousArray<Instruction<Input>>) throws
 ```

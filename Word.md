@@ -1,17 +1,5 @@
 # Word
 
 ``` swift
-public struct Word
+public struct Word<Input:​ BidirectionalCollection> where Input.Element == Character
 ```
-
-## Properties
-
-### `boundary`
-
-Detects boundaries between words.
-
-``` swift
-let boundary
-```
-
-Uses rules from https://www.unicode.org/reports/tr29/\#Word\_Boundary\_Rules .

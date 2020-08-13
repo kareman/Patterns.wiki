@@ -3,7 +3,7 @@
 The instructions used by patterns in `createInstructions`.
 
 ``` swift
-public enum Instruction<Input: BidirectionalCollection> where Input.Element: Hashable
+public enum Instruction<Input:​ BidirectionalCollection> where Input.Element:​ Hashable
 ```
 
 Unless otherwise noted, each instruction moves on to the next instruction after it has finished.
@@ -23,7 +23,7 @@ public typealias Distance = Int
 Succeeds if the current element equals this element. Advances index to the next element.
 
 ``` swift
-case elementEquals(: Input.Element)
+case elementEquals(:​ Input.Element)
 ```
 
 ### `checkElement`
@@ -31,7 +31,7 @@ case elementEquals(: Input.Element)
 Succeeds if the closure returns true when passed the current element. Advances index to the next element.
 
 ``` swift
-case checkElement(: (Input.Element) -> Bool)
+case checkElement(:​ (Input.Element) -> Bool)
 ```
 
 ### `checkIndex`
@@ -39,7 +39,7 @@ case checkElement(: (Input.Element) -> Bool)
 Succeeds if the closure returns true when passed the input and the input index + `atIndexOffset`.
 
 ``` swift
-case checkIndex(: (Input, Input.Index) -> Bool, atIndexOffset: Int)
+case checkIndex(:​ (Input, Input.Index) -> Bool, atIndexOffset:​ Int)
 ```
 
 ### `moveIndex`
@@ -47,7 +47,7 @@ case checkIndex(: (Input, Input.Index) -> Bool, atIndexOffset: Int)
 Moves the input index by `offset`.
 
 ``` swift
-case moveIndex(offset: Distance)
+case moveIndex(offset:​ Distance)
 ```
 
 ### `jump`
@@ -55,7 +55,7 @@ case moveIndex(offset: Distance)
 Continues with the instruction at `offset` relative to this instruction.
 
 ``` swift
-case jump(offset: Distance)
+case jump(offset:​ Distance)
 ```
 
 ### `search`
@@ -64,7 +64,7 @@ Sets the input index to the output from the closure.
 If the output is nil, the instruction fails.
 
 ``` swift
-case search(: (Input, Input.Index) -> Input.Index?)
+case search(:​ (Input, Input.Index) -> Input.Index?)
 ```
 
 ### `captureStart`
@@ -72,7 +72,7 @@ case search(: (Input, Input.Index) -> Input.Index?)
 Stores (current input index - `atIndexOffset`) as the beginning of capture `name`
 
 ``` swift
-case captureStart(name: String?, atIndexOffset: Int)
+case captureStart(name:​ String?, atIndexOffset:​ Int)
 ```
 
 ### `captureEnd`
@@ -80,7 +80,7 @@ case captureStart(name: String?, atIndexOffset: Int)
 Stores (current input index - `atIndexOffset`) as the end of the most recently started capture.
 
 ``` swift
-case captureEnd(atIndexOffset: Int)
+case captureEnd(atIndexOffset:​ Int)
 ```
 
 ### `choice`
@@ -88,7 +88,7 @@ case captureEnd(atIndexOffset: Int)
 Stores a snapshot of the current state, with input index set to (current + `atIndexOffset`).
 
 ``` swift
-case choice(offset: Distance, atIndexOffset: Int)
+case choice(offset:​ Distance, atIndexOffset:​ Int)
 ```
 
 If there is a future failure the snapshot will be restored
@@ -117,7 +117,7 @@ case commit
 Will be replaced by .call in preprocessing. Is never executed.
 
 ``` swift
-case openCall(name: String)
+case openCall(name:​ String)
 ```
 
 ### `call`
@@ -126,7 +126,7 @@ Goes to the subpattern at `offset` relative to this instruction.
 When the subpattern finishes we move on to the instruction after this.
 
 ``` swift
-case call(offset: Distance)
+case call(offset:​ Distance)
 ```
 
 ### `` `return` ``
@@ -167,24 +167,12 @@ case skip
 
 ## Properties
 
-### `isMovable`
-
-``` swift
-var isMovable: Bool
-```
-
-### `stopsMovables`
-
-``` swift
-var stopsMovables: Bool
-```
-
 ### `any`
 
 Succeeds anywhere except at the end of the input.
 
 ``` swift
-var any: Self
+var any:​ Self
 ```
 
 ### `captureEnd`
@@ -192,49 +180,33 @@ var any: Self
 Stores the current input index as the end of the most recently started capture.
 
 ``` swift
-var captureEnd: Self
-```
-
-### `movesIndexBy`
-
-The offset by which this instruction will move the input index.
-
-``` swift
-var movesIndexBy: Int?
-```
-
-### `doesNotDoAnything`
-
-Returns false only if instruction has no effect.
-
-``` swift
-var doesNotDoAnything: Bool
+var captureEnd:​ Self
 ```
 
 ## Methods
 
-### `captureStart(name:)`
+### `captureStart(name:​)`
 
 Stores the current input index as the beginning of capture `name`
 
 ``` swift
-@inlinable public static func captureStart(name: String?) -> Self
+@inlinable public static func captureStart(name:​ String?) -> Self
 ```
 
-### `checkIndex(_:)`
+### `checkIndex(_:​)`
 
 Succeeds if the closure returns true when passed the input and the input index.
 
 ``` swift
-@inlinable public static func checkIndex(_ test: @escaping (Input, Input.Index) -> Bool) -> Self
+@inlinable public static func checkIndex(_ test:​ @escaping (Input, Input.Index) -> Bool) -> Self
 ```
 
-### `choice(offset:)`
+### `choice(offset:​)`
 
 Stores a snapshot of the current state.
 
 ``` swift
-@inlinable public static func choice(offset: Int) -> Instruction
+@inlinable public static func choice(offset:​ Int) -> Instruction
 ```
 
 If there is a future failure the snapshot will be restored

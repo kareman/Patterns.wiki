@@ -3,10 +3,10 @@
 Allows for recursive patterns, also indirectly.
 
 ``` swift
-@dynamicMemberLookup public class Grammar: Pattern
+@dynamicMemberLookup public class Grammar<Input:​ BidirectionalCollection>:​ Pattern where Input.Element:​ Hashable
 ```
 
-Define subpatterns using `<-`, like this arithmetic pattern:
+Define subpatterns using `<-`, like this arithmetic pattern:​
 
 ``` 
 let g = Grammar { g in
@@ -21,12 +21,7 @@ let g = Grammar { g in
 
 This recognises e.g. "1+2-3\*(4+3)"
 
-> Warning: \`\`\` 
-> g.a \<- g.a • g.b
-> \`\`\`
->   
-> will lead to infinite recursion.
->   
+> 
 
 ## Inheritance
 
@@ -40,10 +35,22 @@ This recognises e.g. "1+2-3\*(4+3)"
 @inlinable public init()
 ```
 
-### `init(_:)`
+### `init()`
 
 ``` swift
-@inlinable public convenience init(_ closure: (Grammar) -> Void)
+@inlinable public init() where Input == String
+```
+
+### `init(_:​)`
+
+``` swift
+@inlinable public convenience init(_ closure:​ (Grammar<Input>) -> Void)
+```
+
+### `init(_:​)`
+
+``` swift
+@inlinable public convenience init(_ closure:​ (Grammar<String>) -> Void) where Input == String
 ```
 
 ## Properties
@@ -51,7 +58,7 @@ This recognises e.g. "1+2-3\*(4+3)"
 ### `description`
 
 ``` swift
-var description: String
+var description:​ String
 ```
 
 ### `patterns`
@@ -59,7 +66,7 @@ var description: String
 All the subpatterns and their names.
 
 ``` swift
-var patterns: [(name: String, pattern: AnyPattern)]
+var patterns:​ [(name:​ String, pattern:​ AnyPattern<Input>)] = []
 ```
 
 ### `firstPattern`
@@ -67,13 +74,19 @@ var patterns: [(name: String, pattern: AnyPattern)]
 The main subpattern, which will be called when this Grammar is being used.
 
 ``` swift
-var firstPattern: String?
+var firstPattern:​ String?
 ```
 
 ## Methods
 
-### `createInstructions(_:)`
+### `createInstructions(_:​)`
 
 ``` swift
-@inlinable public func createInstructions(_ instructions: inout Instructions) throws
+@inlinable public func createInstructions(_ instructions:​ inout ContiguousArray<Instruction<Input>>) throws
+```
+
+### `==(lhs:​rhs:​)`
+
+``` swift
+public static func ==<Input>(lhs:​ Grammar<Input>, rhs:​ Grammar<Input>) -> Bool
 ```

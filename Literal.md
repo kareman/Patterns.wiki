@@ -3,37 +3,29 @@
 Matches a sequence of elements.
 
 ``` swift
-public struct Literal: Pattern
+public struct Literal<Input:​ BidirectionalCollection>:​ Pattern where Input.Element:​ Hashable
 ```
 
 If empty, it will always succeed without consuming any input.
 
 ## Inheritance
 
-`ExpressibleByStringLiteral`, [`Pattern`](./Pattern), [`RegexConvertible`](./RegexConvertible)
+`ExpressibleByExtendedGraphemeClusterLiteral`, `ExpressibleByStringLiteral`, `ExpressibleByUnicodeScalarLiteral`, [`Pattern`](./Pattern), [`RegexConvertible`](./RegexConvertible)
 
 ## Initializers
 
-### `init(_:)`
+### `init(_:​)`
+
+``` swift
+@inlinable public init(_ input:​ Input)
+```
+
+### `init(_:​)`
 
 Matches `sequence`.
 
 ``` swift
-@inlinable public init<S: Sequence>(_ sequence: S) where S.Element == Pattern.Input.Element
-```
-
-### `init(_:)`
-
-Matches this character.
-
-``` swift
-@inlinable public init(_ character: Character)
-```
-
-### `init(stringLiteral:)`
-
-``` swift
-@inlinable public init(stringLiteral value: StaticString)
+@inlinable public init<S:​ Sequence>(_ sequence:​ S) where S.Element == Input.Element, Input == String
 ```
 
 ## Properties
@@ -41,33 +33,27 @@ Matches this character.
 ### `elements`
 
 ``` swift
-let elements: Input
+let elements:​ Input
 ```
 
 ### `description`
 
 ``` swift
-var description: String
-```
-
-### `regex`
-
-``` swift
-var regex: String
+var description:​ String
 ```
 
 ## Methods
 
-### `createInstructions(_:)`
+### `createInstructions(_:​)`
 
 ``` swift
-@inlinable public func createInstructions(_ instructions: inout Instructions)
+@inlinable public func createInstructions(_ instructions:​ inout ContiguousArray<Instruction<Input>>)
 ```
 
-### `&&(me:)`
+### `&&(me:​)`
 
 Matches the following pattern without consuming any input.
 
 ``` swift
-@inlinable public static prefix func &&(me: Literal) -> AndPattern<Literal>
+@inlinable public static prefix func &&(me:​ Literal) -> AndPattern<Literal>
 ```

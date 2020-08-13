@@ -3,7 +3,7 @@
 Skips 0 or more elements until a match for the next patterns are found.
 
 ``` swift
-public struct Skip: Pattern
+public struct Skip<Input:​ BidirectionalCollection>:​ Pattern where Input.Element:​ Hashable
 ```
 
 If this is at the end of a pattern, it skips to the end of input.
@@ -20,24 +20,30 @@ If this is at the end of a pattern, it skips to the end of input.
 public init()
 ```
 
+### `init()`
+
+``` swift
+public init() where Input == String
+```
+
 ## Properties
 
 ### `description`
 
 ``` swift
-var description: String
+var description:​ String
 ```
 
 ### `regex`
 
 ``` swift
-var regex: String
+var regex:​ String
 ```
 
 ## Methods
 
-### `createInstructions(_:)`
+### `createInstructions(_:​)`
 
 ``` swift
-@inlinable public func createInstructions(_ instructions: inout Instructions) throws
+@inlinable public func createInstructions(_ instructions:​ inout ContiguousArray<Instruction<Input>>) throws
 ```

@@ -3,7 +3,7 @@
 Matches the start of a line, including the start of input.
 
 ``` swift
-public struct Start: Pattern
+public struct Start:​ Pattern
 ```
 
 ## Inheritance
@@ -23,25 +23,19 @@ public init()
 ### `description`
 
 ``` swift
-var description: String
+var description:​ String
 ```
 
 ### `regex`
 
 ``` swift
-var regex: String
+var regex:​ String
 ```
 
 ## Methods
 
-### `parse(_:at:)`
+### `createInstructions(_:​)`
 
 ``` swift
-@inlinable func parse(_ input: Input, at index: Input.Index) -> Bool
-```
-
-### `createInstructions(_:)`
-
-``` swift
-@inlinable public func createInstructions(_ instructions: inout Instructions)
+@inlinable public func createInstructions(_ instructions:​ inout ContiguousArray<Instruction<Input>>)
 ```

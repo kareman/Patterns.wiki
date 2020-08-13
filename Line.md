@@ -3,7 +3,7 @@
 Matches one line, not including newline characters.
 
 ``` swift
-public struct Line: Pattern
+public struct Line<Input:​ BidirectionalCollection>:​ Pattern where Input.Element:​ CharacterLike, Input.Index == String.Index
 ```
 
 ## Inheritance
@@ -23,31 +23,19 @@ public init()
 ### `description`
 
 ``` swift
-var description: String
-```
-
-### `start`
-
-``` swift
-let start
-```
-
-### `end`
-
-``` swift
-let end
+var description:​ String
 ```
 
 ### `regex`
 
 ``` swift
-var regex: String
+var regex:​ String
 ```
 
 ## Methods
 
-### `createInstructions(_:)`
+### `createInstructions(_:​)`
 
 ``` swift
-@inlinable public func createInstructions(_ instructions: inout Instructions) throws
+@inlinable public func createInstructions(_ instructions:​ inout ContiguousArray<Instruction<Input>>) throws
 ```

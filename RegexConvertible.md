@@ -3,7 +3,7 @@
 A pattern that can be converted to regex.
 
 ``` swift
-public protocol RegexConvertible: Pattern
+public protocol RegexConvertible:​ Pattern
 ```
 
 ## Inheritance
@@ -17,5 +17,5 @@ public protocol RegexConvertible: Pattern
 The equivalent regex for this pattern.
 
 ``` swift
-var regex: String
+var regex:​ String
 ```

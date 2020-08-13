@@ -4,19 +4,19 @@ A pattern which first tries the `first` pattern,
 if that succeeds it continues with the `second` pattern.
 
 ``` swift
-public struct Concat<First: Pattern, Second: Pattern>: Pattern
+public struct Concat<First:​ Pattern, Second:​ Pattern>:​ Pattern where First.Input == Second.Input
 ```
 
 ## Inheritance
 
 [`Pattern`](./Pattern), [`RegexConvertible`](./RegexConvertible)
 
-## Initializers
+## Nested Type Aliases
 
-### `init(_:_:)`
+### `Input`
 
 ``` swift
-@inlinable init(_ first: First, _ second: Second)
+public typealias Input = First.Input
 ```
 
 ## Properties
@@ -24,25 +24,25 @@ public struct Concat<First: Pattern, Second: Pattern>: Pattern
 ### `first`
 
 ``` swift
-let first: First
+let first:​ First
 ```
 
 ### `second`
 
 ``` swift
-let second: Second
+let second:​ Second
 ```
 
 ### `description`
 
 ``` swift
-var description: String
+var description:​ String
 ```
 
 ## Methods
 
-### `createInstructions(_:)`
+### `createInstructions(_:​)`
 
 ``` swift
-@inlinable public func createInstructions(_ instructions: inout Instructions) throws
+@inlinable public func createInstructions(_ instructions:​ inout ContiguousArray<Instruction<Input>>) throws
 ```

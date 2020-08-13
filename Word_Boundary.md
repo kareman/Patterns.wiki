@@ -3,10 +3,10 @@
 Detects boundaries between words.
 
 ``` swift
-public struct Boundary: Pattern
+public struct Boundary:​ Pattern
 ```
 
-Uses rules from https://www.unicode.org/reports/tr29/\#Word\_Boundary\_Rules .
+Uses rules from https:​//www.unicode.org/reports/tr29/\#Word\_Boundary\_Rules .
 
 ## Inheritance
 
@@ -17,25 +17,19 @@ Uses rules from https://www.unicode.org/reports/tr29/\#Word\_Boundary\_Rules .
 ### `description`
 
 ``` swift
-let description: String
+let description:​ String = "Word.boundary"
 ```
 
 ### `regex`
 
 ``` swift
-var regex: String
+var regex:​ String
 ```
 
 ## Methods
 
-### `parse(_:at:)`
+### `createInstructions(_:​)`
 
 ``` swift
-@usableFromInline func parse(_ input: Input, at index: Input.Index) -> ParsedRange?
-```
-
-### `createInstructions(_:)`
-
-``` swift
-@inlinable public func createInstructions(_ instructions: inout Instructions)
+@inlinable public func createInstructions(_ instructions:​ inout ContiguousArray<Instruction<Input>>)
 ```
