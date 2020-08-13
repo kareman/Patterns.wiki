@@ -1,7 +1,7 @@
 # CharacterLike
 
 ``` swift
-public protocol CharacterLike:​ Hashable
+public protocol CharacterLike: Hashable
 ```
 
 ## Inheritance
@@ -13,5 +13,5 @@ public protocol CharacterLike:​ Hashable
 ## isNewline
 
 ``` swift
-var isNewline:​ Bool
+var isNewline: Bool
 ```

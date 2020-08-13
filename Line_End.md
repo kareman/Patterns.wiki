@@ -3,7 +3,7 @@
 Matches the end of a line, including the end of input.
 
 ``` swift
-public struct End:​ Pattern
+public struct End: Pattern
 ```
 
 ## Inheritance
@@ -23,19 +23,25 @@ public init()
 ### `description`
 
 ``` swift
-var description:​ String
+var description: String
 ```
 
 ### `regex`
 
 ``` swift
-var regex:​ String
+var regex: String
 ```
 
 ## Methods
 
-### `createInstructions(_:​)`
+### `parse(_:at:)`
 
 ``` swift
-@inlinable public func createInstructions(_ instructions:​ inout ContiguousArray<Instruction<Input>>)
+@inlinable func parse(_ input: Input, at index: Input.Index) -> Bool
+```
+
+### `createInstructions(_:)`
+
+``` swift
+@inlinable public func createInstructions(_ instructions: inout ContiguousArray<Instruction<Input>>)
 ```

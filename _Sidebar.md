@@ -61,22 +61,22 @@
 <details>
 <summary>Global Functions</summary>
 
-  - [...(lhs:​rhs:​)](./...\(lhs:​rhs:​\))
-  - [..\<(lhs:​rhs:​)](./..%3C\(lhs:​rhs:​\))
+  - [...(lhs:rhs:)](./...\(lhs:rhs:\))
+  - [..\<(lhs:rhs:)](./..\<\(lhs:rhs:\))
 
 </details>
 
 <details>
 <summary>Operators</summary>
 
-  - [\!(pattern:​)](./!\(pattern:​\))
-  - [\*(me:​)](./*\(me:​\))
-  - [+(me:​)](./+\(me:​\))
-  - [/(lhs:​rhs:​)](.//\(lhs:​rhs:​\))
-  - [/(p1:​p2:​)](.//\(p1:​p2:​\))
-  - [\<-(call:​capture:​)](./%3C-\(call:​capture:​\))
-  - [\<-(call:​pattern:​)](./%3C-\(call:​pattern:​\))
-  - [¿(me:​)](./%C2%BF\(me:​\))
-  - [•(lhs:​rhs:​)](./%E2%80%A2\(lhs:​rhs:​\))
+  - [\!(pattern:)](./!\(pattern:\))
+  - [\*(me:)](./*\(me:\))
+  - [+(me:)](./+\(me:\))
+  - [/(lhs:rhs:)](.//\(lhs:rhs:\))
+  - [/(p1:p2:)](.//\(p1:p2:\))
+  - [\<-(call:capture:)](./\<-\(call:capture:\))
+  - [\<-(call:pattern:)](./\<-\(call:pattern:\))
+  - [¿(me:)](./¿\(me:\))
+  - [•(lhs:rhs:)](./•\(lhs:rhs:\))
 
 </details>

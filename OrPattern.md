@@ -4,7 +4,7 @@ A pattern which first tries the `first` pattern,
 if that fails it tries the `second` pattern from the same position.
 
 ``` swift
-public struct OrPattern<First:​ Pattern, Second:​ Pattern>:​ Pattern where First.Input == Second.Input
+public struct OrPattern<First: Pattern, Second: Pattern>: Pattern where First.Input == Second.Input
 ```
 
 ## Inheritance
@@ -19,30 +19,38 @@ public struct OrPattern<First:​ Pattern, Second:​ Pattern>:​ Pattern where
 public typealias Input = First.Input
 ```
 
+## Initializers
+
+### `init(_:or:)`
+
+``` swift
+@inlinable init(_ first: First, or second: Second)
+```
+
 ## Properties
 
 ### `first`
 
 ``` swift
-let first:​ First
+let first: First
 ```
 
 ### `second`
 
 ``` swift
-let second:​ Second
+let second: Second
 ```
 
 ### `description`
 
 ``` swift
-var description:​ String
+var description: String
 ```
 
 ## Methods
 
-### `createInstructions(_:​)`
+### `createInstructions(_:)`
 
 ``` swift
-@inlinable public func createInstructions(_ instructions:​ inout ContiguousArray<Instruction<Input>>) throws
+@inlinable public func createInstructions(_ instructions: inout ContiguousArray<Instruction<Input>>) throws
 ```

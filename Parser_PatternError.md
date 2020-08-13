@@ -17,7 +17,7 @@ public enum PatternError
 The error message from the parser.
 
 ``` swift
-case message(:​ String)
+case message(: String)
 ```
 
 ## Properties
@@ -25,5 +25,5 @@ case message(:​ String)
 ### `description`
 
 ``` swift
-var description:​ String
+var description: String
 ```

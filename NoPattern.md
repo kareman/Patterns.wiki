@@ -3,7 +3,7 @@
 A pattern that does absolutely nothing.
 
 ``` swift
-public struct NoPattern<Input:​ BidirectionalCollection>:​ Pattern where Input.Element:​ Hashable
+public struct NoPattern<Input: BidirectionalCollection>: Pattern where Input.Element: Hashable
 ```
 
 ## Inheritance
@@ -23,19 +23,19 @@ public struct NoPattern<Input:​ BidirectionalCollection>:​ Pattern where Inp
 ### `description`
 
 ``` swift
-var description:​ String
+var description: String
 ```
 
 ### `regex`
 
 ``` swift
-var regex:​ String
+var regex: String
 ```
 
 ## Methods
 
-### `createInstructions(_:​)`
+### `createInstructions(_:)`
 
 ``` swift
-@inlinable public func createInstructions(_ instructions:​ inout ContiguousArray<Instruction<Input>>) throws
+@inlinable public func createInstructions(_ instructions: inout ContiguousArray<Instruction<Input>>) throws
 ```

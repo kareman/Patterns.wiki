@@ -8,8 +8,14 @@ public protocol OneOfConvertible
 
 ## Requirements
 
-## contains(\_:​)
+## Element
 
 ``` swift
-@inlinable func contains(_:​ Element) -> Bool
+associatedtype Element
+```
+
+## contains(\_:)
+
+``` swift
+@inlinable func contains(_: Element) -> Bool
 ```

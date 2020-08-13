@@ -3,12 +3,20 @@
 Calls another subpattern in a grammar.
 
 ``` swift
-public struct CallPattern:​ Pattern
+public struct CallPattern: Pattern
 ```
 
 ## Inheritance
 
 [`Pattern`](./Pattern)
+
+## Initializers
+
+### `init(grammar:name:)`
+
+``` swift
+@inlinable init(grammar: Grammar, name: String)
+```
 
 ## Properties
 
@@ -17,7 +25,7 @@ public struct CallPattern:​ Pattern
 The grammar that contains the subpattern being called.
 
 ``` swift
-let grammar:​ Grammar<Input>
+let grammar: Grammar<Input>
 ```
 
 ### `name`
@@ -25,19 +33,19 @@ let grammar:​ Grammar<Input>
 The name of the subpattern being called.
 
 ``` swift
-let name:​ String
+let name: String
 ```
 
 ### `description`
 
 ``` swift
-var description:​ String
+var description: String
 ```
 
 ## Methods
 
-### `createInstructions(_:​)`
+### `createInstructions(_:)`
 
 ``` swift
-@inlinable public func createInstructions(_ instructions:​ inout ContiguousArray<Instruction<Input>>)
+@inlinable public func createInstructions(_ instructions: inout ContiguousArray<Instruction<Input>>)
 ```

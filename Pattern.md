@@ -3,7 +3,7 @@
 Something that can create Instructions for the Parser.
 
 ``` swift
-public protocol Pattern:​ CustomStringConvertible
+public protocol Pattern: CustomStringConvertible
 ```
 
 ## Inheritance
@@ -12,12 +12,30 @@ public protocol Pattern:​ CustomStringConvertible
 
 ## Requirements
 
-## createInstructions(\_:​)
+## Input
+
+``` swift
+associatedtype Input
+```
+
+## ParsedRange
+
+``` swift
+typealias ParsedRange = Range<Input.Index>
+```
+
+## Instructions
+
+``` swift
+typealias Instructions = ContiguousArray<Instruction<Input>>
+```
+
+## createInstructions(\_:)
 
 Appends Instructions for the Parser to `instructions`.
 
 ``` swift
-@inlinable func createInstructions(_ instructions:​ inout Instructions) throws
+@inlinable func createInstructions(_ instructions: inout Instructions) throws
 ```
 
 ## createInstructions()
