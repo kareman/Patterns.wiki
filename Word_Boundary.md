@@ -12,6 +12,22 @@ Uses rules from https://www.unicode.org/reports/tr29/\#Word\_Boundary\_Rules .
 
 [`Pattern`](./Pattern), [`RegexConvertible`](./RegexConvertible)
 
+## Nested Type Aliases
+
+### `Input`
+
+``` swift
+public typealias Input = String
+```
+
+## Initializers
+
+### `init()`
+
+``` swift
+public init()
+```
+
 ## Properties
 
 ### `description`

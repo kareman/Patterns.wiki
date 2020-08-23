@@ -15,7 +15,13 @@ public struct Line<Input: BidirectionalCollection>: Pattern where Input.Element:
 ### `init()`
 
 ``` swift
-public init()
+@inlinable public init()
+```
+
+### `init()`
+
+``` swift
+@inlinable public init() where Input == String
 ```
 
 ## Properties

@@ -41,7 +41,7 @@
     Repeats the `wrapped` pattern `min` times, then repeats it optionally `max-min` times.
     Or an unlimited number of times if max is nil.
   - [Skip](./Skip):
-    Skips 0 or more elements until a match for the next patterns are found.
+    Skips 0 or more elements until a match for the next patterns is found.
   - [Parser](./Parser):
     Takes a pattern, optimises it and tries to match it over an input.
   - [Parser.PatternError](./Parser_PatternError):

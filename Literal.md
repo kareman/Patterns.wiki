@@ -57,3 +57,5 @@ Matches the following pattern without consuming any input.
 ``` swift
 @inlinable public static prefix func &&(me: Literal) -> AndPattern<Literal>
 ```
+
+> Note: in standard PEG this operator is \`&\`, but that is not allowed in Swift.

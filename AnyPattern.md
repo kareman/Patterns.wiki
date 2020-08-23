@@ -36,7 +36,7 @@ public init(_ p: Literal<Input>)
 ### `_instructions`
 
 ``` swift
-let _instructions: (inout Instructions) throws -> Void
+let _instructions: (inout ContiguousArray<Instruction<Input>>) throws -> Void
 ```
 
 ### `_description`

@@ -169,11 +169,15 @@ case skip
 
 ### `isMovable`
 
+Can this instruction be moved by `moveMovablesForward`?
+
 ``` swift
 var isMovable: Bool
 ```
 
 ### `stopsMovables`
+
+Does this instruction prohibit `moveMovablesForward` from moving anything past it?
 
 ``` swift
 var stopsMovables: Bool

@@ -15,7 +15,13 @@ public struct Start: Pattern
 ### `init()`
 
 ``` swift
-public init()
+@inlinable public init()
+```
+
+### `init()`
+
+``` swift
+@inlinable public init() where Input == String
 ```
 
 ## Properties
